@@ -1,21 +1,29 @@
 @extends('layouts.app')
+
 @section('content')
+<div class="bg-slate-900 min-h-screen flex items-center justify-center font-sans">
 
-<div class="container">
-    <h1>Create Mata Kuliah Baru</h1>
+    {{-- Card Form --}}
+    <div class="bg-slate-800 p-8 rounded-2xl shadow-2xl w-full max-w-md">
 
-    <form action="{{ route('matakuliah.store') }}" method="POST">
-        @csrf
-        <div class="mb-3">
-            <label for="nama_mk">Nama Mata Kuliah</label><br>
-            <input type="text" id="nama_mk" name="nama_mk" required><br><br>
-        </div>
-        <div class="mb-3">
-            <label for="sks">SKS</label><br>
-            <input type="number" id="sks" name="sks" required><br><br>
-        </div>
-        <button type="submit">Submit</button>
-    </form>
+        <h1 class="text-3xl font-bold mb-6 text-center text-white">Buat Mata Kuliah Baru</h1>
+
+        <form action="{{ route('matakuliah.store') }}" method="POST" class="space-y-6">
+            @csrf
+            <div>
+                <label for="nama_mk" class="block mb-2 text-sm font-medium text-gray-300">Nama Mata Kuliah</label>
+                <input type="text" id="nama_mk" name="nama_mk" class="bg-slate-700 border border-slate-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 transition duration-300" required>
+            </div>
+
+            <div>
+                <label for="sks" class="block mb-2 text-sm font-medium text-gray-300">Jumlah SKS</label>
+                <input type="number" id="sks" name="sks" class="bg-slate-700 border border-slate-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-3 transition duration-300" required>
+            </div>
+
+            <button type="submit" class="w-full text-white bg-blue-600 hover:bg-blue-700 focus:ring-4 focus:outline-none focus:ring-blue-800 font-medium rounded-lg text-sm px-5 py-3 text-center transition duration-300">
+                Simpan
+            </button>
+        </form>
+    </div>
 </div>
-
 @endsection
